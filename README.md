@@ -1,41 +1,45 @@
-# Docker & DevOps
+# Docker and DevOps
 
 <!-- portfolio-status: started -->
 
-Learning repo for Docker, CI/CD pipelines, containerization, and DevOps automation workflows.
+The automation behind my [portfolio](https://saiganesh-dinavahi.netlify.app): when a project on GitHub is finished, it appears on the website by itself.
 
-## What's Inside
+## How the pipeline works
 
-### `/ci-cd` — Portfolio Auto-Sync Pipeline
+```mermaid
+flowchart LR
+  A[Finish a project<br/>and mark its README] --> B[GitHub Actions<br/>every day at 6:30 AM IST, or by hand]
+  B --> C[sync-projects.js<br/>reads my public repos]
+  C --> D[projects.json<br/>is updated]
+  D --> E[Netlify<br/>publishes the site]
+```
 
-A fully working CI/CD pipeline that automatically syncs completed GitHub projects to my portfolio website.
+A project is marked with one hidden line in its README:
 
-**Pipeline Flow:**
-1. Push code to any GitHub repo
-2. Mark project as `done` in README (`<!-- portfolio-status: done -->`)
-3. GitHub Actions runs `sync-projects.js` daily (or on manual trigger)
-4. `projects.json` is auto-generated with project metadata
-5. Netlify auto-deploys the updated portfolio
+| Marker | Meaning |
+|---|---|
+| `portfolio-status: started` | Just begun, not shown |
+| `portfolio-status: in-progress` | Being built, not shown |
+| `portfolio-status: done` | Finished, added to the portfolio |
 
-**Key files:**
-- [`ci-cd/sync-projects.js`](ci-cd/sync-projects.js) — Node.js sync script (GitHub API, README parsing, metadata extraction)
-- [`ci-cd/sync-projects.yml`](ci-cd/sync-projects.yml) — GitHub Actions workflow (schedule + manual dispatch)
-- [`ci-cd/README.md`](ci-cd/README.md) — Full documentation of the pipeline architecture
+## Files
 
-**Tech:** GitHub Actions, GitHub REST API, Node.js, Netlify
+| File | What it does |
+|---|---|
+| [`ci-cd/sync-projects.js`](ci-cd/sync-projects.js) | Reads the repos and READMEs through the GitHub API and writes `projects.json` |
+| [`ci-cd/sync-projects.yml`](ci-cd/sync-projects.yml) | The GitHub Actions workflow: a daily run and a manual button |
+| [`ci-cd/README.md`](ci-cd/README.md) | The full guide, with every step explained |
 
-### Coming Soon
+Made with GitHub Actions, the GitHub REST API, Node.js and Netlify.
 
-- **Docker** — Containerization of projects and services
-- **Docker Compose** — Multi-container orchestration
-- **Kubernetes basics** — Container orchestration at scale
+## Use it for your own site
 
-## Related Projects
+1. Copy `sync-projects.js` to your website repo, and `sync-projects.yml` to `.github/workflows/`.
+2. Change the username at the top of the script.
+3. Add the marker to the README of a finished project and press *Run workflow*.
 
-- [Portfolio Website](https://saiganesh-dinavahi.netlify.app) — where the CI/CD pipeline outputs
-- [5G Decoded](https://github.com/SaiGaneshhtml/5g-decoded) — first project synced via this pipeline
-- [NetPulse 5G](https://github.com/SaiGaneshhtml/netpulse-5g) — 5G monitoring dashboard
+## Next
 
-## Author
+Docker Compose for local setups, then the basics of Kubernetes. My first notes on Docker are in [docker](https://github.com/SaiGaneshhtml/docker).
 
-**Sai Ganesh Dinavahi** — Frontend/Full Stack Developer
+Built by [Sai Ganesh Dinavahi](https://saiganesh-dinavahi.netlify.app). More projects: [github.com/SaiGaneshhtml](https://github.com/SaiGaneshhtml).
